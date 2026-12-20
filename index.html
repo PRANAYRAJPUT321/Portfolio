@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme="daylight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pranay Dadghaye · PGDM Finance, Fund Accountant at Citco</title>
+  <meta name="description" content="Pranay Dadghaye: PGDM Finance student in Pune. Fund Accountant at Citco from January 2027. Scroll the road from Sausar to a first job.">
+  <meta name="theme-color" content="#16181b">
+  <script>
+    /* Apply the saved theme before first paint (no flash). */
+    try {
+      var t = localStorage.getItem('pd-theme');
+      if (t && /^(daylight|night|synthwave|terminal|sunset)$/.test(t)) {
+        document.documentElement.dataset.theme = t;
+        if (t === 'night' || t === 'synthwave' || t === 'terminal') document.documentElement.dataset.neon = '';
+      }
+    } catch (e) {}
+    /* Intro: full loader on the first visit of a session, quick letter-rise after that. */
+    (function (de) {
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+      try { seen = !!sessionStorage.getItem('pd-intro'); } catch (e) {}
+      if (seen || reduce) de.classList.add('skip-intro');
+      if (!reduce) de.classList.add('js-intro');
+      /* failsafe: never leave the page covered if script.js does not run */
+      setTimeout(function () {
+        de.classList.add('intro-go');
+        var l = document.getElementById('loader');
+        if (l && !l.classList.contains('done')) { l.classList.add('done'); document.body.classList.remove('is-loading'); }
+      }, 5000);
+    })(document.documentElement);
+  </script>
+  <style>.skip-intro .loader { display: none; }</style>
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pranay Dadghaye">
+  <meta property="og:title" content="Pranay Dadghaye · The road that turns into a chart">
+  <meta property="og:description" content="PGDM Finance student in Pune. Fund Accountant at Citco from January 2027.">
+  <meta property="og:url" content="https://pranay-dadghaye.vercel.app/">
+  <meta property="og:image" content="https://pranay-dadghaye.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pranay Dadghaye: a road that turns into a chart">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pranay Dadghaye · The road that turns into a chart">
+  <meta name="twitter:description" content="PGDM Finance student in Pune. Fund Accountant at Citco from January 2027.">
+  <meta name="twitter:image" content="https://pranay-dadghaye.vercel.app/og.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Intro loader: a truck drives a mini road, then the screen splits open -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-half loader-top"></div>
+    <div class="loader-half loader-bot"></div>
+    <div class="loader-inner">
+      <p class="loader-name">Pranay Dadghaye</p>
+      <div class="loader-road"><span class="loader-fill"></span><span class="loader-truck"></span></div>
+      <p class="loader-count"><span id="loaderCount">0</span>%</p>
+    </div>
+  </div>
+
+  <a class="skip" href="#about">Skip the story</a>
+
+  <header class="nav" id="top">
+    <a class="nav-name" href="#top" aria-label="Pranay Dadghaye, back to top">Pranay<span class="nav-last"> Dadghaye</span></a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#apps">Apps</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <!-- Scroll progress: a road with a tiny truck -->
+    <div class="progress" aria-hidden="true">
+      <span class="progress-fill"></span>
+      <span class="progress-truck"></span>
+    </div>
+  </header>
+
+  <!-- Theme switcher -->
+  <div class="themer">
+    <button class="theme-btn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" title="Change theme (T)">
+      <span class="swatch" aria-hidden="true"></span>
+      <span class="theme-label">Theme<span class="theme-current" id="themeCurrent"></span></span>
+    </button>
+    <div class="theme-menu" id="themeMenu" role="group" aria-label="Colour themes" hidden>
+      <button type="button" data-theme-pick="daylight"><span class="swatch" data-sw="daylight"></span>Daylight</button>
+      <button type="button" data-theme-pick="night"><span class="swatch" data-sw="night"></span>Night Drive<em>Neon</em></button>
+      <button type="button" data-theme-pick="synthwave"><span class="swatch" data-sw="synthwave"></span>Synthwave<em>Neon</em></button>
+      <button type="button" data-theme-pick="terminal"><span class="swatch" data-sw="terminal"></span>Terminal<em>Neon</em></button>
+      <button type="button" data-theme-pick="sunset"><span class="swatch" data-sw="sunset"></span>Sunset</button>
+    </div>
+  </div>
+
+  <!-- Milestone rail (desktop): jump to any stop on the road -->
+  <nav class="rail" id="rail" aria-label="Story milestones">
+    <button type="button" data-go="0"><span>Start</span></button>
+    <button type="button" data-go="1"><span>2024</span></button>
+    <button type="button" data-go="2"><span>CAT</span></button>
+    <button type="button" data-go="3"><span>PGDM</span></button>
+    <button type="button" data-go="4"><span>Internship</span></button>
+    <button type="button" data-go="5"><span>Citco</span></button>
+    <button type="button" data-go="6"><span>Chart</span></button>
+    <button type="button" data-go="7"><span>Numbers</span></button>
+  </nav>
+
+  <main>
+    <!-- ============ THE STORY: a road that turns into a chart ============ -->
+    <section class="story" id="story" aria-label="The road so far">
+      <div class="stage" aria-hidden="true">
+        <canvas id="scene"></canvas>
+        <div class="vignette"></div>
+        <!-- Pinned caption: stays in one place and swaps text at each stop, so the road stays clear -->
+        <div class="hud" id="hud">
+          <div class="hud-scrim"></div>
+          <div class="hud-box">
+            <div class="hud-top">
+              <span class="hud-year" id="hudYear"></span>
+              <span class="hud-count" id="hudCount"></span>
+              <span class="hud-dots" id="hudDots"></span>
+            </div>
+            <div class="hud-slides" id="hudSlides"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <article class="step step--hero" data-step="0">
+          <div class="hero">
+            <p class="kicker"><span>Start</span> Sausar, Madhya Pradesh</p>
+            <h1 class="hero-name" aria-label="Pranay Dadghaye"><span class="strip">Pranay</span><br><span class="strip">Dadghaye</span></h1>
+            <p class="hero-line"><span>PGDM Finance student in Pune. Fund Accountant at Citco from January 2027.</span></p>
+            <p class="hero-cue">Home. Scroll down to drive the road from here to my first job.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="1">
+          <div class="card">
+            <p class="kicker"><span>2024</span> Milestone 1</p>
+            <h2>BCA, Gold Medal</h2>
+            <p>GH Raisoni University, Amravati.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="2">
+          <div class="card">
+            <p class="kicker"><span>2024 to 2025</span> Milestone 2</p>
+            <h2>A year for the CAT</h2>
+            <p>A flat stretch of road. It led me to a PGDM in Finance.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="3">
+          <div class="card">
+            <p class="kicker"><span>2025 to 2027</span> Milestone 3</p>
+            <h2>PGDM in Finance</h2>
+            <p>Imperial School of Banking and Management Studies, Pune.</p>
+            <ul class="chips" aria-label="Subjects">
+              <li>Fund accounting</li>
+              <li>Financial modelling and valuation</li>
+              <li>Financial reporting</li>
+              <li>Audit and assurance</li>
+              <li>Investment research</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step" data-step="4">
+          <div class="card">
+            <p class="kicker"><span>May to July 2026</span> Milestone 4</p>
+            <h2>Summer internship</h2>
+            <p>Accounting and Taxation intern at Sachin Gogave &amp; Co. LLP, a chartered accountancy firm in Pune.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="5">
+          <div class="card">
+            <p class="kicker"><span>January 2027</span> Milestone 5</p>
+            <h2>Fund Accountant, Citco</h2>
+            <p>My first full-time role: fund accounting for hedge fund clients. Selected through campus placement in December 2026.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="6">
+          <div class="card">
+            <p class="kicker"><span>Zoom out</span> The whole road</p>
+            <h2>The road is a chart</h2>
+            <p>Zoom out, and the road is a chart. Every stop moved me a level up. The flat part is the CAT year: a base, not a fall.</p>
+          </div>
+        </article>
+
+        <article class="step step--figures" data-step="7">
+          <div class="figures">
+            <div class="figure"><strong data-count="50" data-suffix="+">50+</strong><span>income tax returns filed in my internship</span></div>
+            <div class="figure"><strong data-count="9">9</strong><span>academic live projects in my PGDM</span></div>
+            <div class="figure"><strong data-count="3">3</strong><span>apps I have built with AI</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ TICKER: stock-tape of subjects and tools ============ -->
+    <div class="ticker" aria-label="Subjects and tools">
+      <div class="ticker-track" id="tickerTrack">
+        <ul class="ticker-list">
+          <li>Fund accounting</li>
+          <li>Financial modelling and valuation</li>
+          <li>Financial reporting</li>
+          <li>Audit and assurance</li>
+          <li>Investment research</li>
+          <li>Tally Prime</li>
+          <li>Winman</li>
+          <li>TaxPower</li>
+          <li>Excel</li>
+          <li>Citco · January 2027</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <!-- PHOTO SPOT: set PHOTO in script.js (e.g. "photo.jpg") and put the file in this folder. Until then the initials show. -->
+        <figure class="photo" id="photo" data-reveal>
+          <span class="photo-initials" aria-hidden="true">PD</span>
+          <figcaption class="sr-only">Photo of Pranay Dadghaye</figcaption>
+        </figure>
+        <div data-reveal>
+          <h2 class="section-title" data-ghost="About">About</h2>
+          <p class="lead">I like hard problems and learning new things. My interests sit where finance, the stock market and AI meet.</p>
+          <p>Right now I am working on becoming a better listener and a better speaker.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section work" id="work">
+      <div class="wrap">
+        <h2 class="section-title" data-ghost="Work" data-reveal>Work</h2>
+
+        <article class="job glowcard" data-reveal>
+          <header class="job-head">
+            <div>
+              <h3>Citco</h3>
+              <p class="job-role">Fund Accountant</p>
+            </div>
+            <p class="job-date">From January 2027</p>
+          </header>
+          <p>First full-time role: fund accounting for hedge fund clients. Selected through campus placement; offer accepted in December 2026.</p>
+        </article>
+
+        <article class="job glowcard" data-reveal>
+          <header class="job-head">
+            <div>
+              <h3>Sachin Gogave &amp; Co. LLP</h3>
+              <p class="job-role">Accounting and Taxation Intern · Chartered accountancy firm, Pune</p>
+            </div>
+            <p class="job-date">18 May to 31 July 2026</p>
+          </header>
+          <ul class="ticks">
+            <li>Filed 50+ income tax returns, reconciled with Form 26AS and AIS.</li>
+            <li>Vouching and verification of invoices and expense records.</li>
+            <li>Bank reconciliations.</li>
+            <li>Physical stock verification for a listed company.</li>
+            <li>Recorded transactions in Tally Prime.</li>
+            <li>Helped finalise the Balance Sheet and P&amp;L under senior supervision.</li>
+            <li>Ran the firm's Instagram and designed carousels on ITR filing and wealth creation.</li>
+            <li>Helped coordinate an income tax awareness seminar.</li>
+          </ul>
+          <ul class="chips chips--tools" aria-label="Tools">
+            <li>Tally Prime</li><li>Winman</li><li>TaxPower</li><li>Excel</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ APPS ============ -->
+    <section class="section apps" id="apps">
+      <!-- Side-view yard: the truck drives along the lane line as you scroll -->
+      <div class="yard" aria-hidden="true">
+        <p class="ghost-word">Built with AI</p>
+        <div class="yard-stack">
+          <span class="box box--white"></span>
+          <span class="box box--blue"></span><span class="box box--red"></span>
+        </div>
+        <svg class="side-truck" id="sideTruck" viewBox="0 0 320 96" width="320" height="96">
+          <rect class="tk-box" x="2" y="10" width="226" height="62" stroke-width="2"/>
+          <path class="tk-rib" stroke-width="3" d="M16 14v54M30 14v54M44 14v54M58 14v54M72 14v54M86 14v54M100 14v54M114 14v54M128 14v54M142 14v54M156 14v54M170 14v54M184 14v54M198 14v54M212 14v54"/>
+          <rect class="tk-dark" x="2" y="72" width="226" height="6"/>
+          <rect class="tk-dark" x="228" y="62" width="22" height="10"/>
+          <path class="tk-cab" d="M248 20h34c14 0 26 14 30 30l4 16v14h-68z"/>
+          <path class="tk-glass" d="M282 26h4c8 0 16 10 19 22h-23z"/>
+          <rect class="tk-light" x="296" y="66" width="16" height="5"/>
+          <g class="tk-wheel">
+            <circle cx="40" cy="80" r="11"/><circle cx="66" cy="80" r="11"/><circle cx="92" cy="80" r="11"/>
+            <circle cx="262" cy="80" r="11"/><circle cx="298" cy="80" r="11"/>
+          </g>
+          <g class="tk-hub">
+            <circle cx="40" cy="80" r="4"/><circle cx="66" cy="80" r="4"/><circle cx="92" cy="80" r="4"/>
+            <circle cx="262" cy="80" r="4"/><circle cx="298" cy="80" r="4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="lane" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="section-title" data-reveal>Apps I built with AI</h2>
+        <div class="app-grid">
+          <article class="app glowcard tilt" data-reveal style="--d:0">
+            <p class="tag tag--live">Live</p>
+            <h3>Excel Lab</h3>
+            <p>A live web app, with its code on GitHub.</p>
+            <div class="btns">
+              <a class="btn btn--accent" href="https://excel-lab-by-pranay.vercel.app" target="_blank" rel="noopener">Open Excel Lab</a>
+              <a class="btn btn--ghost" href="https://github.com/PRANAYRAJPUT321/excel-lab" target="_blank" rel="noopener">View code</a>
+            </div>
+          </article>
+          <article class="app glowcard tilt" data-reveal style="--d:1">
+            <p class="tag">In progress</p>
+            <h3>National Permit</h3>
+            <p>A 3D Indian truck simulator.</p>
+          </article>
+          <article class="app glowcard tilt" data-reveal style="--d:2">
+            <p class="tag">Capstone</p>
+            <h3>PULSE</h3>
+            <p>A news-driven market decision app. My AI in Finance capstone, built with a teammate in Claude Code.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="wrap">
+        <h2 class="section-title" data-ghost="Projects" data-reveal>Academic projects</h2>
+        <div class="proj-grid">
+          <article class="proj glowcard" data-reveal style="--d:0">
+            <p class="proj-course">Financial Modelling and Valuation · Capstone</p>
+            <h3>Abbott India valuation</h3>
+            <p>Moat and ROE analysis, a 5-year three-statement model, and a valuation using DCF and comparable company multiples.</p>
+          </article>
+          <article class="proj glowcard" data-reveal style="--d:1">
+            <p class="proj-course">Investment Research</p>
+            <h3>Cipla equity research</h3>
+            <p>Equity research on Cipla.</p>
+          </article>
+          <article class="proj glowcard" data-reveal style="--d:2">
+            <p class="proj-course">Financial Reporting · Capstone</p>
+            <h3>US GAAP and Ind AS at Mazagon Dock</h3>
+            <p>US GAAP and Ind AS, applied to Mazagon Dock.</p>
+          </article>
+          <article class="proj glowcard" data-reveal style="--d:3">
+            <p class="proj-course">Audit and Assurance</p>
+            <h3>Qualified vs adverse opinion</h3>
+            <p>SA 705, worked through a retail chain inventory case.</p>
+          </article>
+        </div>
+
+        <h2 class="section-title section-title--sub" data-reveal>Certifications and case challenges</h2>
+        <ul class="certs">
+          <li data-reveal style="--d:0"><strong>EY 45-hour US Taxation</strong><span>Ernst &amp; Young Associates LLP · Apr 2026</span></li>
+          <li data-reveal style="--d:1"><strong>IIM Indore Student Development Programme on ESG integration</strong><span>Oct 2026</span></li>
+          <li data-reveal style="--d:2"><strong>IIM Bangalore CCMRM National Student Case Challenge 2026, GIFT Finance Olympiad</strong><span>Team of four</span></li>
+          <li data-reveal style="--d:3"><strong>NISM Series-VIII Equity Derivatives</strong><span>NISM</span></li>
+          <li data-reveal style="--d:4"><strong>EY CAFTA Case Championship</strong><span>EY</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ MARKETS ============ -->
+    <section class="section markets" id="markets">
+      <div class="wrap markets-grid">
+        <div data-reveal>
+          <h2 class="section-title" data-ghost="Markets">Markets</h2>
+          <p class="lead">My Instagram page: daily stock market and financial news.</p>
+          <!-- The Instagram button appears once LINKS.instagram is filled in script.js -->
+          <div class="btns">
+            <a class="btn btn--accent" data-link="instagram" target="_blank" rel="noopener" hidden>Follow on Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="candle-strip" id="candleStrip" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="lane" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="section-title" data-ghost="Contact" data-reveal>Contact</h2>
+        <div class="mail" data-reveal>
+          <a class="mail-addr" href="mailto:pranay.imperial25@gmail.com">pranay.imperial25@gmail.com</a>
+          <button class="btn btn--accent" id="copyBtn" type="button" data-email="pranay.imperial25@gmail.com">Copy</button>
+        </div>
+        <!-- Each button appears only when its link is filled in LINKS (top of script.js) -->
+        <div class="btns social" data-reveal>
+          <a class="btn btn--ghost" data-link="linkedin" target="_blank" rel="noopener" hidden>LinkedIn</a>
+          <a class="btn btn--ghost" data-link="instagram" target="_blank" rel="noopener" hidden>Instagram</a>
+          <a class="btn btn--ghost" data-link="github" target="_blank" rel="noopener" hidden>GitHub</a>
+        </div>
+        <p class="based" data-reveal>Based in Pune, India</p>
+      </div>
+      <footer class="footer wrap">
+        <p>© <span id="year">2026</span> Pranay Dadghaye</p>
+        <a href="#top">Back to the start ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
