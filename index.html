@@ -1,11 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="daylight">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pranay Dadghaye · PGDM Finance, Fund Accountant at Citco</title>
   <meta name="description" content="Pranay Dadghaye: PGDM Finance student in Pune. Fund Accountant at Citco from January 2027. Scroll the road from Sausar to a first job.">
   <meta name="theme-color" content="#16181b">
+  <script>
+    /* Apply the saved theme before first paint (no flash). */
+    try {
+      var t = localStorage.getItem('pd-theme');
+      if (t && /^(daylight|night|synthwave|terminal|sunset)$/.test(t)) {
+        document.documentElement.dataset.theme = t;
+        if (t === 'night' || t === 'synthwave' || t === 'terminal') document.documentElement.dataset.neon = '';
+      }
+    } catch (e) {}
+    /* Intro: full loader on the first visit of a session, quick letter-rise after that. */
+    (function (de) {
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+      try { seen = !!sessionStorage.getItem('pd-intro'); } catch (e) {}
+      if (seen || reduce) de.classList.add('skip-intro');
+      if (!reduce) de.classList.add('js-intro');
+      /* failsafe: never leave the page covered if script.js does not run */
+      setTimeout(function () {
+        de.classList.add('intro-go');
+        var l = document.getElementById('loader');
+        if (l && !l.classList.contains('done')) { l.classList.add('done'); document.body.classList.remove('is-loading'); }
+      }, 5000);
+    })(document.documentElement);
+  </script>
+  <style>.skip-intro .loader { display: none; }</style>
 
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="website">
@@ -32,6 +56,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Intro loader: a truck drives a mini road, then the screen splits open -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-half loader-top"></div>
+    <div class="loader-half loader-bot"></div>
+    <div class="loader-inner">
+      <p class="loader-name">Pranay Dadghaye</p>
+      <div class="loader-road"><span class="loader-fill"></span><span class="loader-truck"></span></div>
+      <p class="loader-count"><span id="loaderCount">0</span>%</p>
+    </div>
+  </div>
+
   <a class="skip" href="#about">Skip the story</a>
 
   <header class="nav" id="top">
@@ -42,20 +77,53 @@
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
+    <!-- Scroll progress: a road with a tiny truck -->
+    <div class="progress" aria-hidden="true">
+      <span class="progress-fill"></span>
+      <span class="progress-truck"></span>
+    </div>
   </header>
+
+  <!-- Theme switcher -->
+  <div class="themer">
+    <button class="theme-btn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" title="Change theme (T)">
+      <span class="swatch" aria-hidden="true"></span>
+      <span class="theme-label">Theme<span class="theme-current" id="themeCurrent"></span></span>
+    </button>
+    <div class="theme-menu" id="themeMenu" role="group" aria-label="Colour themes" hidden>
+      <button type="button" data-theme-pick="daylight"><span class="swatch" data-sw="daylight"></span>Daylight</button>
+      <button type="button" data-theme-pick="night"><span class="swatch" data-sw="night"></span>Night Drive<em>Neon</em></button>
+      <button type="button" data-theme-pick="synthwave"><span class="swatch" data-sw="synthwave"></span>Synthwave<em>Neon</em></button>
+      <button type="button" data-theme-pick="terminal"><span class="swatch" data-sw="terminal"></span>Terminal<em>Neon</em></button>
+      <button type="button" data-theme-pick="sunset"><span class="swatch" data-sw="sunset"></span>Sunset</button>
+    </div>
+  </div>
+
+  <!-- Milestone rail (desktop): jump to any stop on the road -->
+  <nav class="rail" id="rail" aria-label="Story milestones">
+    <button type="button" data-go="0"><span>Start</span></button>
+    <button type="button" data-go="1"><span>2024</span></button>
+    <button type="button" data-go="2"><span>CAT</span></button>
+    <button type="button" data-go="3"><span>PGDM</span></button>
+    <button type="button" data-go="4"><span>Internship</span></button>
+    <button type="button" data-go="5"><span>Citco</span></button>
+    <button type="button" data-go="6"><span>Chart</span></button>
+    <button type="button" data-go="7"><span>Numbers</span></button>
+  </nav>
 
   <main>
     <!-- ============ THE STORY: a road that turns into a chart ============ -->
     <section class="story" id="story" aria-label="The road so far">
       <div class="stage" aria-hidden="true">
         <canvas id="scene"></canvas>
+        <div class="vignette"></div>
       </div>
 
       <div class="steps">
         <article class="step step--hero" data-step="0">
           <div class="hero">
             <p class="kicker"><span>Start</span> Sausar, Madhya Pradesh</p>
-            <h1 class="hero-name"><span>Pranay</span><br><span>Dadghaye</span></h1>
+            <h1 class="hero-name" aria-label="Pranay Dadghaye"><span class="strip">Pranay</span><br><span class="strip">Dadghaye</span></h1>
             <p class="hero-line"><span>PGDM Finance student in Pune. Fund Accountant at Citco from January 2027.</span></p>
             <p class="hero-cue">Home. Scroll down to drive the road from here to my first job.</p>
           </div>
@@ -118,13 +186,31 @@
 
         <article class="step step--figures" data-step="7">
           <div class="figures">
-            <div class="figure"><strong>50+</strong><span>income tax returns filed in my internship</span></div>
-            <div class="figure"><strong>9</strong><span>academic live projects in my PGDM</span></div>
-            <div class="figure"><strong>3</strong><span>apps I have built with AI</span></div>
+            <div class="figure"><strong data-count="50" data-suffix="+">50+</strong><span>income tax returns filed in my internship</span></div>
+            <div class="figure"><strong data-count="9">9</strong><span>academic live projects in my PGDM</span></div>
+            <div class="figure"><strong data-count="3">3</strong><span>apps I have built with AI</span></div>
           </div>
         </article>
       </div>
     </section>
+
+    <!-- ============ TICKER: stock-tape of subjects and tools ============ -->
+    <div class="ticker" aria-label="Subjects and tools">
+      <div class="ticker-track" id="tickerTrack">
+        <ul class="ticker-list">
+          <li>Fund accounting</li>
+          <li>Financial modelling and valuation</li>
+          <li>Financial reporting</li>
+          <li>Audit and assurance</li>
+          <li>Investment research</li>
+          <li>Tally Prime</li>
+          <li>Winman</li>
+          <li>TaxPower</li>
+          <li>Excel</li>
+          <li>Citco · January 2027</li>
+        </ul>
+      </div>
+    </div>
 
     <!-- ============ ABOUT ============ -->
     <section class="section about" id="about">
@@ -147,7 +233,7 @@
       <div class="wrap">
         <h2 class="section-title" data-ghost="Work" data-reveal>Work</h2>
 
-        <article class="job" data-reveal>
+        <article class="job glowcard" data-reveal>
           <header class="job-head">
             <div>
               <h3>Citco</h3>
@@ -158,7 +244,7 @@
           <p>First full-time role: fund accounting for hedge fund clients. Selected through campus placement; offer accepted in December 2026.</p>
         </article>
 
-        <article class="job" data-reveal>
+        <article class="job glowcard" data-reveal>
           <header class="job-head">
             <div>
               <h3>Sachin Gogave &amp; Co. LLP</h3>
@@ -193,20 +279,18 @@
           <span class="box box--blue"></span><span class="box box--red"></span>
         </div>
         <svg class="side-truck" id="sideTruck" viewBox="0 0 320 96" width="320" height="96">
-          <rect x="2" y="10" width="226" height="62" fill="#ffffff" stroke="#16181b" stroke-width="2"/>
-          <g stroke="#eef0f2" stroke-width="3">
-            <path d="M16 14v54M30 14v54M44 14v54M58 14v54M72 14v54M86 14v54M100 14v54M114 14v54M128 14v54M142 14v54M156 14v54M170 14v54M184 14v54M198 14v54M212 14v54"/>
-          </g>
-          <rect x="2" y="72" width="226" height="6" fill="#16181b"/>
-          <rect x="228" y="62" width="22" height="10" fill="#16181b"/>
-          <path d="M248 20h34c14 0 26 14 30 30l4 16v14h-68z" fill="#1238d6"/>
-          <path d="M282 26h4c8 0 16 10 19 22h-23z" fill="#16181b" opacity=".85"/>
-          <rect x="296" y="66" width="16" height="5" fill="#ffcc00"/>
-          <g fill="#16181b">
+          <rect class="tk-box" x="2" y="10" width="226" height="62" stroke-width="2"/>
+          <path class="tk-rib" stroke-width="3" d="M16 14v54M30 14v54M44 14v54M58 14v54M72 14v54M86 14v54M100 14v54M114 14v54M128 14v54M142 14v54M156 14v54M170 14v54M184 14v54M198 14v54M212 14v54"/>
+          <rect class="tk-dark" x="2" y="72" width="226" height="6"/>
+          <rect class="tk-dark" x="228" y="62" width="22" height="10"/>
+          <path class="tk-cab" d="M248 20h34c14 0 26 14 30 30l4 16v14h-68z"/>
+          <path class="tk-glass" d="M282 26h4c8 0 16 10 19 22h-23z"/>
+          <rect class="tk-light" x="296" y="66" width="16" height="5"/>
+          <g class="tk-wheel">
             <circle cx="40" cy="80" r="11"/><circle cx="66" cy="80" r="11"/><circle cx="92" cy="80" r="11"/>
             <circle cx="262" cy="80" r="11"/><circle cx="298" cy="80" r="11"/>
           </g>
-          <g fill="#eef0f2">
+          <g class="tk-hub">
             <circle cx="40" cy="80" r="4"/><circle cx="66" cy="80" r="4"/><circle cx="92" cy="80" r="4"/>
             <circle cx="262" cy="80" r="4"/><circle cx="298" cy="80" r="4"/>
           </g>
@@ -216,21 +300,21 @@
       <div class="wrap">
         <h2 class="section-title" data-reveal>Apps I built with AI</h2>
         <div class="app-grid">
-          <article class="app" data-reveal>
+          <article class="app glowcard tilt" data-reveal style="--d:0">
             <p class="tag tag--live">Live</p>
             <h3>Excel Lab</h3>
             <p>A live web app, with its code on GitHub.</p>
             <div class="btns">
-              <a class="btn btn--yellow" href="https://excel-lab-by-pranay.vercel.app" target="_blank" rel="noopener">Open Excel Lab</a>
+              <a class="btn btn--accent" href="https://excel-lab-by-pranay.vercel.app" target="_blank" rel="noopener">Open Excel Lab</a>
               <a class="btn btn--ghost" href="https://github.com/PRANAYRAJPUT321/excel-lab" target="_blank" rel="noopener">View code</a>
             </div>
           </article>
-          <article class="app" data-reveal>
+          <article class="app glowcard tilt" data-reveal style="--d:1">
             <p class="tag">In progress</p>
             <h3>National Permit</h3>
             <p>A 3D Indian truck simulator.</p>
           </article>
-          <article class="app" data-reveal>
+          <article class="app glowcard tilt" data-reveal style="--d:2">
             <p class="tag">Capstone</p>
             <h3>PULSE</h3>
             <p>A news-driven market decision app. My AI in Finance capstone, built with a teammate in Claude Code.</p>
@@ -244,22 +328,22 @@
       <div class="wrap">
         <h2 class="section-title" data-ghost="Projects" data-reveal>Academic projects</h2>
         <div class="proj-grid">
-          <article class="proj" data-reveal>
+          <article class="proj glowcard" data-reveal style="--d:0">
             <p class="proj-course">Financial Modelling and Valuation · Capstone</p>
             <h3>Abbott India valuation</h3>
             <p>Moat and ROE analysis, a 5-year three-statement model, and a valuation using DCF and comparable company multiples.</p>
           </article>
-          <article class="proj" data-reveal>
+          <article class="proj glowcard" data-reveal style="--d:1">
             <p class="proj-course">Investment Research</p>
             <h3>Cipla equity research</h3>
             <p>Equity research on Cipla.</p>
           </article>
-          <article class="proj" data-reveal>
+          <article class="proj glowcard" data-reveal style="--d:2">
             <p class="proj-course">Financial Reporting · Capstone</p>
             <h3>US GAAP and Ind AS at Mazagon Dock</h3>
             <p>US GAAP and Ind AS, applied to Mazagon Dock.</p>
           </article>
-          <article class="proj" data-reveal>
+          <article class="proj glowcard" data-reveal style="--d:3">
             <p class="proj-course">Audit and Assurance</p>
             <h3>Qualified vs adverse opinion</h3>
             <p>SA 705, worked through a retail chain inventory case.</p>
@@ -267,12 +351,12 @@
         </div>
 
         <h2 class="section-title section-title--sub" data-reveal>Certifications and case challenges</h2>
-        <ul class="certs" data-reveal>
-          <li><strong>EY 45-hour US Taxation</strong><span>Ernst &amp; Young Associates LLP · Apr 2026</span></li>
-          <li><strong>IIM Indore Student Development Programme on ESG integration</strong><span>Oct 2026</span></li>
-          <li><strong>IIM Bangalore CCMRM National Student Case Challenge 2026, GIFT Finance Olympiad</strong><span>Team of four</span></li>
-          <li><strong>NISM Series-VIII Equity Derivatives</strong><span>NISM</span></li>
-          <li><strong>EY CAFTA Case Championship</strong><span>EY</span></li>
+        <ul class="certs">
+          <li data-reveal style="--d:0"><strong>EY 45-hour US Taxation</strong><span>Ernst &amp; Young Associates LLP · Apr 2026</span></li>
+          <li data-reveal style="--d:1"><strong>IIM Indore Student Development Programme on ESG integration</strong><span>Oct 2026</span></li>
+          <li data-reveal style="--d:2"><strong>IIM Bangalore CCMRM National Student Case Challenge 2026, GIFT Finance Olympiad</strong><span>Team of four</span></li>
+          <li data-reveal style="--d:3"><strong>NISM Series-VIII Equity Derivatives</strong><span>NISM</span></li>
+          <li data-reveal style="--d:4"><strong>EY CAFTA Case Championship</strong><span>EY</span></li>
         </ul>
       </div>
     </section>
@@ -285,7 +369,7 @@
           <p class="lead">My Instagram page: daily stock market and financial news.</p>
           <!-- The Instagram button appears once LINKS.instagram is filled in script.js -->
           <div class="btns">
-            <a class="btn btn--yellow" data-link="instagram" target="_blank" rel="noopener" hidden>Follow on Instagram</a>
+            <a class="btn btn--accent" data-link="instagram" target="_blank" rel="noopener" hidden>Follow on Instagram</a>
           </div>
         </div>
       </div>
@@ -299,7 +383,7 @@
         <h2 class="section-title" data-ghost="Contact" data-reveal>Contact</h2>
         <div class="mail" data-reveal>
           <a class="mail-addr" href="mailto:pranay.imperial25@gmail.com">pranay.imperial25@gmail.com</a>
-          <button class="btn btn--yellow" id="copyBtn" type="button" data-email="pranay.imperial25@gmail.com">Copy</button>
+          <button class="btn btn--accent" id="copyBtn" type="button" data-email="pranay.imperial25@gmail.com">Copy</button>
         </div>
         <!-- Each button appears only when its link is filled in LINKS (top of script.js) -->
         <div class="btns social" data-reveal>
@@ -316,7 +400,7 @@
     </section>
   </main>
 
-  <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js" defer></script>
 </body>
 </html>
