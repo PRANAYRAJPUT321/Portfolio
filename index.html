@@ -117,6 +117,18 @@
       <div class="stage" aria-hidden="true">
         <canvas id="scene"></canvas>
         <div class="vignette"></div>
+        <!-- Pinned caption: stays in one place and swaps text at each stop, so the road stays clear -->
+        <div class="hud" id="hud">
+          <div class="hud-scrim"></div>
+          <div class="hud-box">
+            <div class="hud-top">
+              <span class="hud-year" id="hudYear"></span>
+              <span class="hud-count" id="hudCount"></span>
+              <span class="hud-dots" id="hudDots"></span>
+            </div>
+            <div class="hud-slides" id="hudSlides"></div>
+          </div>
+        </div>
       </div>
 
       <div class="steps">

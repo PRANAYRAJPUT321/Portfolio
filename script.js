@@ -940,8 +940,61 @@ function readScroll() {
   sTarget = clamp((window.scrollY - storyTop) / stepH, 0, STEPS - 1);
 }
 function storyVisible() { return window.scrollY < storyTop + stepH * STEPS + 10; }
+/* ---------------- Pinned caption (HUD) ----------------
+   Steps 1 to 6 show their text in one fixed caption that swaps at each stop,
+   so nothing slides across the road. The step articles stay in the page for
+   screen readers. */
+const hud = $('#hud'), hudSlides = $('#hudSlides'), hudYear = $('#hudYear'), hudCount = $('#hudCount'), hudDots = $('#hudDots');
+const HUD_FIRST = 1, HUD_LAST = 6;
+const hudData = [];
+let hudIdx = -1;
+if (hud && hudSlides) {
+  for (let i = HUD_FIRST; i <= HUD_LAST; i++) {
+    const card = $('.card', stepEls[i]);
+    if (!card) continue;
+    const kick = $('.kicker', card), yr = $('span', kick);
+    const slide = document.createElement('div');
+    slide.className = 'hud-slide';
+    for (const el of card.children) if (el !== kick) slide.append(el.cloneNode(true));
+    hudSlides.append(slide);
+    hudData[i] = { slide, year: yr ? yr.textContent.trim() : '', count: kick ? kick.textContent.replace(yr?.textContent || '', '').trim() : '' };
+    const dot = document.createElement('i'); hudDots.append(dot);
+  }
+  de.classList.add('hud-on');
+}
+function updateHud(act) {
+  if (!hud) return;
+  const show = act >= HUD_FIRST && act <= HUD_LAST && !!hudData[act];
+  hud.classList.toggle('show', show);
+  if (!show || act === hudIdx) return;
+  const prev = hudIdx;
+  hudIdx = act;
+  const d = hudData[act];
+  hudYear.textContent = d.year;
+  hudCount.textContent = d.count;
+  $$('i', hudDots).forEach((dot, j) => {
+    dot.classList.toggle('on', j + HUD_FIRST === act);
+    dot.classList.toggle('done', j + HUD_FIRST < act);
+  });
+  const forward = prev === -1 || act > prev;
+  hudData.forEach((x, j) => {
+    if (!x) return;
+    x.slide.classList.toggle('on', j === act);
+    // outgoing slide leaves in the scroll direction; incoming arrives from the other side
+    x.slide.classList.toggle('up', j !== act && (forward ? j < act : j > act));
+  });
+  hudSlides.style.height = d.slide.offsetHeight + 'px';
+  if (prev !== -1) scramble($('h2', d.slide), 520);
+  clearTimeout(hudSlides._t);
+  hudSlides._t = setTimeout(sizeHud, 600); // re-measure once the scramble settles
+}
+function sizeHud() {
+  if (hudIdx !== -1 && hudData[hudIdx]) hudSlides.style.height = hudData[hudIdx].slide.offsetHeight + 'px';
+}
+
 function updateSteps() {
   const act = clamp(Math.round(sTarget), 0, STEPS - 1);
+  updateHud(act);
   stepEls.forEach((el, i) => {
     const near = Math.abs(i - sTarget) < .62;
     if (near && !el.classList.contains('is-near') && i === 7) $$('[data-count]', el).forEach(countUp);
@@ -949,7 +1002,7 @@ function updateSteps() {
   });
   if (act !== activeStep) {
     stepEls.forEach((el, i) => el.classList.toggle('is-active', i === act));
-    if (activeStep !== -1) scramble($('.card h2', stepEls[act]));
+    if (activeStep !== -1 && !hud) scramble($('.card h2', stepEls[act]));
     activeStep = act;
   }
   railBtns.forEach((b, i) => { b.classList.toggle('is-active', i === act); b.classList.toggle('is-done', i < act); });
@@ -989,10 +1042,10 @@ function onScroll() {
   kick();
 }
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', () => { measure(); onScroll(); });
+window.addEventListener('resize', () => { measure(); onScroll(); sizeHud(); });
 if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); onScroll(); }).observe(canvas);
 reduceMQ.addEventListener?.('change', e => { REDUCED = e.matches; onScroll(); });
-document.fonts?.ready.then(() => { dirty = true; kick(); });
+document.fonts?.ready.then(() => { dirty = true; kick(); sizeHud(); });
 
 /* =====================================================================
    THEME SWITCHER (with a circular wipe where View Transitions exist)

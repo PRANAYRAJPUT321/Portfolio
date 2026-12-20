@@ -466,6 +466,101 @@ body.on-chart .rail button.is-active { background: var(--chart-accent); border-c
   .figure strong { font-size: clamp(72px, 8.2vw, 128px); }
 }
 
+/* ---------- Pinned caption (HUD) ----------
+   One caption that stays put and swaps its text at each stop,
+   instead of boxes that slide across the road. */
+.hud { display: none; }
+.hud-on .hud { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+/* The step text stays in the page for screen readers, but is drawn in the caption */
+.hud-on .step:not(.step--hero):not(.step--figures) .card {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%) !important; white-space: nowrap; border: 0;
+}
+.hud-scrim {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 36%;
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 45%, transparent) 45%, transparent);
+  opacity: 0; transition: opacity .5s var(--ease);
+  display: none;
+}
+[data-neon] .hud-scrim { display: block; } /* only the dark themes need a fade behind the caption */
+.hud-box {
+  position: absolute; left: 12px; right: 12px; bottom: max(14px, env(safe-area-inset-bottom));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px 4px 4px 26px;
+  padding: 14px 16px 16px;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .45s var(--ease), transform .6s var(--ease-out);
+}
+.hud-box::before { /* dashed lane stripe along the top edge */
+  content: ""; position: absolute; left: 16px; right: 16px; top: -1px; height: 3px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 18px, transparent 18px 30px);
+}
+.hud.show .hud-scrim { opacity: 1; }
+.hud.show .hud-box { opacity: 1; transform: none; }
+body.on-chart .hud.show .hud-scrim { opacity: 0; }
+
+.hud-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.hud-year {
+  font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-stretch: 112%;
+  background: var(--accent); color: var(--on-accent); padding: 4px 8px; border-radius: 2px;
+  white-space: nowrap;
+}
+.hud-count { font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.hud-dots { display: flex; gap: 4px; margin-left: auto; }
+.hud-dots i {
+  width: 14px; height: 3px; border-radius: 2px; background: var(--line);
+  transition: background-color .4s, width .4s var(--ease-out);
+}
+.hud-dots i.done { background: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.hud-dots i.on { background: var(--accent); width: 24px; }
+
+.hud-slides { position: relative; transition: height .45s var(--ease-out); }
+.hud-slide {
+  position: absolute; left: 0; right: 0; top: 0;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .35s var(--ease), transform .55s var(--ease-out);
+  visibility: hidden;
+}
+.hud-slide.on { position: relative; opacity: 1; transform: none; visibility: visible; transition-delay: .08s; }
+.hud-slide.up { transform: translateY(-14px); }
+.hud-slide h2 {
+  font-size: clamp(22px, 6.4vw, 30px); line-height: 1.02; margin-bottom: 6px;
+}
+.hud-slide p { font-size: 14.5px; line-height: 1.5; color: var(--ink); opacity: .88; }
+.hud-slide .chips { gap: 5px; margin-top: 10px; }
+.hud-slide .chips li { font-size: 12px; padding: 4px 8px; }
+
+@media (min-width: 900px) {
+  .hud-scrim {
+    top: 0; bottom: 0; right: auto; width: 46%; height: auto;
+    background: linear-gradient(to right, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 50%, transparent) 55%, transparent);
+  }
+  .hud-box {
+    left: var(--pad); right: auto; bottom: auto; top: 50%;
+    width: min(410px, 32vw);
+    transform: translate(-24px, -50%);
+    padding: 26px 28px 28px;
+    border-radius: 4px 4px 4px 36px;
+  }
+  .hud-box::before { left: 28px; right: 28px; height: 4px; }
+  .hud.show .hud-box { transform: translate(0, -50%); }
+  .hud-top { margin-bottom: 14px; }
+  .hud-year { font-size: 13px; padding: 5px 10px; }
+  .hud-slide h2 { font-size: clamp(30px, 3vw, 44px); margin-bottom: 10px; }
+  .hud-slide p { font-size: 16.5px; line-height: 1.6; }
+  .hud-slide .chips li { font-size: 13px; padding: 6px 10px; }
+}
+[data-neon] .hud-box {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--glow) 35%, transparent), 0 0 40px -14px var(--glow), inset 0 0 30px -20px var(--glow);
+}
+[data-neon] .hud-slide h2 {
+  text-shadow: 0 0 10px color-mix(in srgb, var(--glow) 70%, transparent), 0 0 30px color-mix(in srgb, var(--glow) 35%, transparent);
+}
+[data-neon] .hud-year, [data-neon] .hud-dots i.on { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent); }
+[data-neon] .hud-box::before { filter: drop-shadow(0 0 5px var(--accent)); }
+[data-theme="terminal"] .hud-year, [data-theme="terminal"] .hud-count { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-stretch: normal; }
+
 /* ---------- Ticker ---------- */
 .ticker {
   position: relative; z-index: 2; overflow: hidden;
